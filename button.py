@@ -7,10 +7,12 @@ class Button:
         self.hover_colour = hover_colour
         self.text = text
         self.font = font
+        self.visible = True
 
-        self.font = pygame.font.Font(None, 40)
-
-    def create(self, screen):
+    def draw(self, screen):
+        if self.visible != True:
+            return # If the visible flag is false, dont run the rest of the code below
+        
         mouse_pos = pygame.mouse.get_pos()
 
         if self.rect.collidepoint(mouse_pos):
@@ -24,4 +26,6 @@ class Button:
             screen.blit(text_surface, text_rect)
 
     def activated(self, event):
+        if self.visible != True:
+            return False
         return (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.rect.collidepoint(event.pos))

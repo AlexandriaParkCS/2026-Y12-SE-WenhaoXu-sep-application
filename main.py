@@ -1,10 +1,10 @@
 import pygame
 from button import Button
+from image import Image
 
 pygame.init()
 
-WIDTH, HEIGHT = 1280, 640
-WHITE = (255, 255, 255)
+WIDTH, HEIGHT = 1280, 720
 FPS = 60
 
 # Screen
@@ -16,15 +16,25 @@ test_surface = pygame.Surface((100, 100))
 test_surface.fill("Red")
 
 # Font
-test_font = pygame.font.Font(None, 50)
-font = pygame.font.SysFont("verdana", 40)
+default_font = pygame.font.Font(None, 50)
+menu_font = pygame.font.SysFont("verdana", 40)
 
-# Image
-test_bg = pygame.image.load('graphics/placeholder/SE Room1.png')
-test_bg = pygame.transform.smoothscale(test_bg, (WIDTH, HEIGHT)) # Resized
+# Backgrounds [Order: width, height, x coord, y coord, image_path]
+menu_bg = Image(WIDTH, HEIGHT, 0, 0, 'graphics/placeholder/SE Room1.png')
+scene1_bg = Image(WIDTH, HEIGHT, 0, 0, 'graphics/placeholder/SE scene1 draft.png')
+scene1_bg.visible = False
+
+backgrounds = [menu_bg, scene1_bg]
+
+# Image (Same as background)
 
 # Buttons [Order: width, height, x coord, y coord, text, colour, hovercolour]
-test_button = Button(100, 100, 300, 200, "Yo", "dodgerblue", "dodgerblue3", font)
+MENUHEIGHT = 560
+start_btn = Button(350, 150, 30, MENUHEIGHT, "Start", "dodgerblue", "dodgerblue3", menu_font)
+options_btn = Button(350, 150, 400, MENUHEIGHT, "Options", "dodgerblue", "dodgerblue3", menu_font)
+quit_btn = Button(350, 150, 770, MENUHEIGHT, "Quit", "dodgerblue", "dodgerblue3", menu_font)
+
+menu_buttons = [start_btn, options_btn, quit_btn]
 
 def main():
     clock = pygame.time.Clock()
@@ -35,11 +45,27 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
             
-            if test_button.activated(event):
-                print("Test Button Clicked")
-    
-        screen.blit(test_bg, (0,0))
-        test_button.create(screen)
+            if quit_btn.activated(event):
+                running = False
+
+            if start_btn.activated(event):
+                for button in menu_buttons:
+                    button.visible = False
+
+                for bg in backgrounds:
+                    if bg != scene1_bg:
+                        bg.visible = False
+                    else:
+                        bg.visible = True
+
+                print("Game Started")
+
+        menu_bg.draw(screen)
+        scene1_bg.draw(screen)
+
+        for button in menu_buttons:
+            button.draw(screen)
+
         pygame.display.update()
         clock.tick(FPS)
     
