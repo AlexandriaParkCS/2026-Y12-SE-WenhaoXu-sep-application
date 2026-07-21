@@ -13,8 +13,10 @@ menu_font = pygame.font.SysFont("verdana", 40)
 menu_bg = Image(WIDTH, HEIGHT, 0, 0, 'graphics/placeholder/SE Room1.png')
 scene1_bg = Image(WIDTH, HEIGHT, 0, 0, 'graphics/placeholder/SE scene1 draft.png')
 scene1_bg.visible = False
+s1_fire_escape_plan = Image(WIDTH, HEIGHT, 0, 0, 'graphics/placeholder/SE_fire_escape_plan.png')
+s1_fire_escape_plan.visible = False
 
-bg_list = [menu_bg, scene1_bg]
+bg_list = [menu_bg, scene1_bg, s1_fire_escape_plan]
 
 # Images (Same as background)
 
@@ -25,3 +27,12 @@ options_btn = Button(350, 150, 400, MENUHEIGHT, "Options", "dodgerblue", "dodger
 quit_btn = Button(350, 150, 770, MENUHEIGHT, "Quit", "dodgerblue", "dodgerblue3", menu_font)
 
 menu_buttons = [start_btn, options_btn, quit_btn]
+
+s1_door_btn = Button(100, 100, 30, 560, "", "red", "red3", menu_font)
+s1_map_btn = Button(100, 100, 700, 560, "", "red", "red3", menu_font)
+
+scene1_buttons = [s1_door_btn, s1_map_btn]
+
+map_exit_btn = Button(100, 100, 0, 0, "X", "red", "red3", menu_font)
+#for btn in scene1_buttons:
+#    btn.visible = False

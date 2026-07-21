@@ -8,6 +8,7 @@ class Button:
         self.text = text
         self.font = font
         self.visible = True
+        self.enabled = True
 
     def draw(self, screen):
         if self.visible != True:
@@ -15,7 +16,7 @@ class Button:
         
         mouse_pos = pygame.mouse.get_pos()
 
-        if self.rect.collidepoint(mouse_pos):
+        if self.rect.collidepoint(mouse_pos): # if mouse colliding with rectangle, change colour
             pygame.draw.rect(screen, self.hover_colour, self.rect)
         else:
             pygame.draw.rect(screen, self.colour, self.rect)
@@ -26,6 +27,6 @@ class Button:
             screen.blit(text_surface, text_rect)
 
     def activated(self, event):
-        if self.visible != True:
+        if self.enabled != True: # If the button is disabled, dont run rest of the code below
             return False
         return (event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.rect.collidepoint(event.pos))
