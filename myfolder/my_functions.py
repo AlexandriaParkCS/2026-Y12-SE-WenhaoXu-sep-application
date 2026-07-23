@@ -1,12 +1,5 @@
 import pygame
 class myfunctions:
-    def show_background(bg_list, background):
-        for bg in bg_list:
-            if bg != background:
-                bg.visible = False
-            else:
-                bg.visible = True
-    
     def insert_assets(list, screen):
         for item in list:
             item.draw(screen)
@@ -15,7 +8,23 @@ class myfunctions:
         for btn in button_list:
             btn.enabled = False
             btn.visible = False
-    
-    def scenekey(scene):
-        if scene == True:
-            return True
+
+    def show_buttons(button_list):
+        for btn in button_list:
+            btn.enabled = True
+            btn.visible = True
+
+    def remove_images(img_list):
+        for img in img_list:
+            img.visible = False
+
+    def show_images(img_list):
+        for img in img_list:
+            img.visible = True
+
+    def show_scene(scene_list, scene):
+        for current_scene in scene_list:
+            if current_scene == scene:
+                current_scene.show()
+            else:
+                current_scene.hide()

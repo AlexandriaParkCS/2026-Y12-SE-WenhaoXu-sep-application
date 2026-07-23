@@ -1,6 +1,7 @@
 import pygame
 from .button import Button
 from .image import Image
+from .scene import Scene
 
 WIDTH, HEIGHT = 1280, 720
 FPS = 60
@@ -34,5 +35,14 @@ s1_map_btn = Button(100, 100, 700, 560, "", "red", "red3", menu_font)
 scene1_buttons = [s1_door_btn, s1_map_btn]
 
 map_exit_btn = Button(100, 100, 0, 0, "X", "red", "red3", menu_font)
-#for btn in scene1_buttons:
-#    btn.visible = False
+
+scene1_map_buttons = [map_exit_btn]
+
+btn_list = [start_btn, options_btn, quit_btn, s1_door_btn, s1_map_btn, map_exit_btn]
+# Scene
+
+MenuScene = Scene(menu_buttons, [], menu_bg)
+Scene1 = Scene(scene1_buttons, [], scene1_bg)
+Scene1_Map = Scene(scene1_map_buttons, [], s1_fire_escape_plan)
+
+Scene_List = [MenuScene, Scene1, Scene1_Map]
