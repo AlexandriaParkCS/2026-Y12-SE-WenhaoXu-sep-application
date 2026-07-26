@@ -1,4 +1,4 @@
-import pygame
+
 class myfunctions:
     def insert_assets(list, screen):
         for item in list:
@@ -25,6 +25,14 @@ class myfunctions:
     def show_images(img_list):
         for img in img_list:
             img.visible = True
+
+    def show_texts(txt_list):
+        for txt in txt_list:
+            txt.visible = True
+
+    def remove_texts(txt_list):
+        for txt in txt_list:
+            txt.visible = False
 
     def change_scene(scene_list, scene):
         # Pull from the scene list, and the scene to be displayed.

@@ -29,14 +29,18 @@ def main():
                 print("Door")
             
             if s1_map_btn.activated(event):
-                myfunctions.show_buttons(map_exit_btn)
-                myfunctions.show_images(s1_fire_escape_plan)
+                print("Map")
+                myfunctions.show_buttons([map_exit_btn])
+                myfunctions.remove_texts(txt_list)
+                s1_fire_escape_plan.visible = True
 
             if map_exit_btn.activated(event):
                 myfunctions.change_scene(Scene_List, Scene1)
 
         myfunctions.insert_assets(bg_list, screen)
         myfunctions.insert_assets(btn_list, screen)
+        myfunctions.insert_assets(img_list, screen)
+        myfunctions.insert_assets(txt_list, screen)
         
         pygame.display.update()
         clock.tick(FPS)
