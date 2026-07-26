@@ -10,7 +10,7 @@ from myfolder.game_objects import *
 
 def main():
     clock = pygame.time.Clock()
-    myfunctions.show_scene(Scene_List, MenuScene)
+    myfunctions.change_scene(Scene_List, MenuScene) # Initial Scene
 
     running = True
     while running:
@@ -22,17 +22,18 @@ def main():
                 running = False
 
             if start_btn.activated(event):
-                myfunctions.show_scene(Scene_List, Scene1)
+                myfunctions.change_scene(Scene_List, Scene1)
                 print("Game Started")
 
             if s1_door_btn.activated(event):
                 print("Door")
             
             if s1_map_btn.activated(event):
-                myfunctions.show_scene(Scene_List, Scene1_Map)
+                myfunctions.show_buttons(map_exit_btn)
+                myfunctions.show_images(s1_fire_escape_plan)
 
             if map_exit_btn.activated(event):
-                myfunctions.show_scene(Scene_List, Scene1)
+                myfunctions.change_scene(Scene_List, Scene1)
 
         myfunctions.insert_assets(bg_list, screen)
         myfunctions.insert_assets(btn_list, screen)

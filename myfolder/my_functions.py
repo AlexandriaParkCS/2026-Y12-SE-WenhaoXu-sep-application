@@ -14,6 +14,10 @@ class myfunctions:
             btn.enabled = True
             btn.visible = True
 
+    def enable_buttons(button_list):
+        for btn in button_list:
+            btn.enabled = True
+
     def remove_images(img_list):
         for img in img_list:
             img.visible = False
@@ -22,7 +26,8 @@ class myfunctions:
         for img in img_list:
             img.visible = True
 
-    def show_scene(scene_list, scene):
+    def change_scene(scene_list, scene):
+        # Pull from the scene list, and the scene to be displayed.
         for current_scene in scene_list:
             if current_scene == scene:
                 current_scene.show()
