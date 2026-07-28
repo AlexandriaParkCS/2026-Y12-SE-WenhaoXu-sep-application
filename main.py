@@ -17,15 +17,15 @@ def main():
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                print("Quit (Window)")
                 running = False
             
             if quit_btn.activated(event):
+                print("Quit")
                 running = False
 
             if start_btn.activated(event):
-                myfunctions.clear_screen(img_list, btn_list, txt_list)
-                game_instructions_bg.visible = True
-                myfunctions.show_buttons([game_instructions_btn])
+                myfunctions.change_scene(Scene_List, GameInstructions)
 
             if game_instructions_btn.activated(event):
                 myfunctions.change_scene(Scene_List, Scene1)
@@ -35,10 +35,8 @@ def main():
                 print("Door")
             
             if s1_map_btn.activated(event):
+                myfunctions.change_scene(Scene_List, Scene1_Map)
                 print("Map")
-                myfunctions.show_buttons([map_exit_btn])
-                myfunctions.remove_texts(txt_list)
-                s1_fire_escape_plan.visible = True
 
             if map_exit_btn.activated(event):
                 myfunctions.change_scene(Scene_List, Scene1)

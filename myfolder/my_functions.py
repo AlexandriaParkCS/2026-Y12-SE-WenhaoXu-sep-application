@@ -43,6 +43,8 @@ class myfunctions:
         # Pull from the scene list, and the scene to be displayed.
         for current_scene in scene_list:
             if current_scene == scene:
-                current_scene.show()
+                displayed_scene = current_scene
             else:
                 current_scene.hide()
+        # If multiple scenes have the same background, this makes sure it will show it anyways.
+        displayed_scene.show()

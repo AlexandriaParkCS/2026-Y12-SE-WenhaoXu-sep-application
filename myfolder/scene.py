@@ -12,26 +12,15 @@ class Scene:
         myfunctions.show_buttons(self.buttons_visible)
         myfunctions.enable_buttons(self.buttons_invisible)
         myfunctions.show_texts(self.texts)
+        myfunctions.show_images(self.images)
         self.background.visible = True
 
     def hide(self):
         myfunctions.remove_buttons(self.buttons_visible)
         myfunctions.remove_buttons(self.buttons_invisible)
         myfunctions.remove_texts(self.texts)
+        myfunctions.remove_images(self.images)
         self.background.visible = False
-
-    def get_button_visible(self):
-        return self.buttons_visible
-    
-    def get_button_invisible(self):
-        return self.buttons_invisible
-    
-    def get_images(self):
-        return self.images
-    
-    def get_background(self):
-        return self.background
-
 
 
 
