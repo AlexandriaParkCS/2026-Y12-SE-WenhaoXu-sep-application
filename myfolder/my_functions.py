@@ -34,6 +34,11 @@ class myfunctions:
         for txt in txt_list:
             txt.visible = False
 
+    def clear_screen(image_list, button_list, txt_list):
+        myfunctions.remove_images(image_list)
+        myfunctions.remove_buttons(button_list)
+        myfunctions.remove_texts(txt_list)
+
     def change_scene(scene_list, scene):
         # Pull from the scene list, and the scene to be displayed.
         for current_scene in scene_list:

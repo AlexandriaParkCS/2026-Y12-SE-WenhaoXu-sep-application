@@ -10,6 +10,7 @@ from myfolder.game_objects import *
 
 def main():
     clock = pygame.time.Clock()
+    myfunctions.remove_buttons(btn_list)
     myfunctions.change_scene(Scene_List, MenuScene) # Initial Scene
 
     running = True
@@ -22,6 +23,11 @@ def main():
                 running = False
 
             if start_btn.activated(event):
+                myfunctions.clear_screen(img_list, btn_list, txt_list)
+                game_instructions_bg.visible = True
+                myfunctions.show_buttons([game_instructions_btn])
+
+            if game_instructions_btn.activated(event):
                 myfunctions.change_scene(Scene_List, Scene1)
                 print("Game Started")
 
@@ -38,8 +44,8 @@ def main():
                 myfunctions.change_scene(Scene_List, Scene1)
 
         myfunctions.insert_assets(bg_list, screen)
-        myfunctions.insert_assets(btn_list, screen)
         myfunctions.insert_assets(img_list, screen)
+        myfunctions.insert_assets(btn_list, screen)
         myfunctions.insert_assets(txt_list, screen)
         
         pygame.display.update()
