@@ -1,5 +1,5 @@
 import pygame
-from .button import Button
+from .button import Button, Button_Outline
 from .image import Image
 from .scene import Scene
 from .texts import Text
@@ -29,14 +29,15 @@ scene1_body = Text("The fire alarm has rang. Check out the fire escape map!", ve
 
 map_txt1 = Text("What does this suggest?", menu_font, 130, 30, "black")
 
+s1_query = Text("What should you do?", menu_font, 120, 65, "black")
 
 menu_text = [title_1]
 instruction_txts = [instruction1, instruction2, instruction3]
 scene1_text = [scene1_title, scene1_body]
 scene1_map_text = [map_txt1]
-scene1_query_txts = [] #
+scene1_query_txts = [s1_query] #
 
-txt_list = [title_1, instruction1, instruction2, instruction3, scene1_title, scene1_body, map_txt1] 
+txt_list = [title_1, instruction1, instruction2, instruction3, scene1_title, scene1_body, map_txt1, s1_query] 
 
 # Backgrounds [Order: width, height, x coord, y coord, image_path]
 menu_bg = Image(WIDTH, HEIGHT, 0, 0, 'graphics/FS_TitleScreen.png')
@@ -60,20 +61,27 @@ menu_buttons = [start_btn, options_btn, quit_btn]
 # Game instruction button
 game_instructions_btn = Button(300, 150, 490, 420, "Begin Game", "dodgerblue", "dodgerblue3", menu_font)
 # Scene 1 Buttons
-s1_door_btn = Button(200, 395, 100, 100, "", "red", "red3", menu_font)
-s1_map_btn = Button(100, 100, 325, 165, "", "red", "red3", menu_font)
+s1_door_btn = Button_Outline(200, 400, 100, 100, "", "lightgoldenrod1", "red3", verdana_font(20), 3)
+s1_map_btn = Button_Outline(100, 85, 325, 165, "Map", "lightgoldenrod1", "red3", verdana_font(20), 3)
 scene1_buttons = [s1_door_btn, s1_map_btn]
 # Map Buttons
 map_exit_btn = Button(100, 100, 0, 0, "X", "red", "red3", menu_font)
+# S1 Query Buttons
+s1q_option1 = Button(896, 100, 192, 420, "Wrong Option", "dodgerblue", "dodgerblue3",menu_font)
+s1q_option2 = Button(896, 100, 192, 540, "Open the door and follow the map's instructions", "dodgerblue", "dodgerblue3", menu_font)
+s1q_exit_btn = Button(100, 100, 0, 0, "X", "red", "red3", menu_font)
+s1_query_buttons = [s1q_option1, s1q_option2, s1q_exit_btn]
+
 # ALL BUTTONS
-btn_list = [start_btn, options_btn, quit_btn, game_instructions_btn, s1_door_btn, s1_map_btn, map_exit_btn]
+btn_list = [start_btn, options_btn, quit_btn, game_instructions_btn, s1_door_btn, s1_map_btn, map_exit_btn, s1q_option1, s1q_option2, s1q_exit_btn]
 
 # Scene [Order: buttons_visible, buttons_invisible, texts, images, background]
 
 MenuScene = Scene(menu_buttons, [], menu_text, [], menu_bg)
 GameInstructions = Scene([game_instructions_btn], [], instruction_txts, [game_instructions_bg], menu_bg)
-Scene1 = Scene([], scene1_buttons, scene1_text, [], scene1_bg)
+Scene1 = Scene(scene1_buttons, [], scene1_text, [], scene1_bg)
 Scene1_Map = Scene([map_exit_btn], [], scene1_map_text, [s1_fire_escape_plan], scene1_bg)
-Scene1_Query = Scene([], [], scene1_query_txts, [game_instructions_bg], scene1_bg)
+Scene1_Query = Scene(s1_query_buttons, [], scene1_query_txts, [game_instructions_bg], scene1_bg)
+#Scene2 = Scene()
 
-Scene_List = [MenuScene, GameInstructions, Scene1, Scene1_Map]
+Scene_List = [MenuScene, GameInstructions, Scene1, Scene1_Map, Scene1_Query]
