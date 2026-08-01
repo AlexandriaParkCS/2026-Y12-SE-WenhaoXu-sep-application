@@ -39,9 +39,12 @@ scene1_query_txts = [s1_query]
 s1_fail = Text("This is not a good idea. You should always evacuate just in case it is real.", verdana_font(30), 120, 65, "black")
 s1_fail_txts = [s1_fail]
 
-scene2_texts = []
+scene2_title = Text("Scenario 2: The kitchen fire", menu_font, 310, 50, "black")
+scene2_body = Text("While you were cooking, a grease fire started!", menu_font, 310, 100, "black")
+scene2_body2 = Text("What should you do?", menu_font, 310, 150,"black")
+scene2_texts = [scene2_title, scene2_body, scene2_body2]
 
-txt_list = [title_1, instruction1, instruction2, instruction3, scene1_title, scene1_body, map_txt1, s1_query, s1_fail] 
+txt_list = [title_1, instruction1, instruction2, instruction3, scene1_title, scene1_body, map_txt1, s1_query, s1_fail, scene2_body, scene2_title, scene2_body2] 
 
 # Backgrounds [Order: width, height, x coord, y coord, image_path]
 menu_bg = Image(WIDTH, HEIGHT, 0, 0, 'graphics/FS_TitleScreen.png')
@@ -79,11 +82,11 @@ s1_query_buttons = [s1q_option1, s1q_option2, s1q_exit_btn]
 # S1 Fail
 s1_fail_btn = Button(300, 150, 490, 420, "Got It!", "dodgerblue", "dodgerblue3", menu_font)
 # Scene 2 Buttons
-
-scene2_buttons = []
+s2_infophamp_btn = Button_Outline(100, 100, 150, 150, "Info", "lightgoldenrod1", "red3", verdana_font(20), 3)
+scene2_buttons = [s2_infophamp_btn]
 
 # ALL BUTTONS
-btn_list = [start_btn, options_btn, quit_btn, game_instructions_btn, s1_door_btn, s1_map_btn, map_exit_btn, s1q_option1, s1q_option2, s1q_exit_btn, s1_fail_btn]
+btn_list = [start_btn, options_btn, quit_btn, game_instructions_btn, s1_door_btn, s1_map_btn, map_exit_btn, s1q_option1, s1q_option2, s1q_exit_btn, s1_fail_btn, s2_infophamp_btn]
 
 # Scene [Order: buttons_visible, buttons_invisible, texts, images, background]
 
