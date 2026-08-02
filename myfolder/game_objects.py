@@ -18,7 +18,7 @@ title_font = pygame.font.SysFont("verdana", 90)
 
 # Texts [Order: text, font, x coord, y coord, colour]
 game_title = "Fire Safety Education" # Just incase the game name changes
-title_1 = Text(f"Fire {game_title}", title_font, 50, 50, "White")
+title_1 = Text(f"{game_title}", title_font, 50, 50, "White")
 menu_text = [title_1]
 
 instruction1 = Text(f"Welcome to {game_title}", menu_font, 100, 65, "black")
