@@ -52,6 +52,12 @@ def main():
 
             if s1q_option2.activated(event):
                 myfunctions.change_scene(Scene_List, Scene2)
+
+            if s2_infophamp_btn.activated(event):
+                myfunctions.change_scene(Scene_List, Scene2_Info)
+
+            if s2_info_exit.activated(event):
+                myfunctions.change_scene(Scene_List, Scene2)
             
 
         myfunctions.insert_assets(bg_list, screen)
